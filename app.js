@@ -55,7 +55,7 @@ const views = {
     <div class="two">${btn('add-sales', '+ বিক্রি যোগ')}${btn('add-expenses', '+ খরচ যোগ', 'red-bg')}</div>
     <h2>এই মাসে</h2><div class="grid">${stat('মাসিক বিক্রি', m.sale)}${stat('মাসিক খরচ', m.exp, 'red')}${stat(m.profit < 0 ? 'মাসিক ক্ষতি' : 'মাসিক লাভ', m.profit, pc(m.profit))}${stat('মোট বকেয়া', totalDue(D), 'red')}</div>
     <h2>ডেটা সুরক্ষা</h2><p class="warn">সব হিসাব শুধু এই ফোনে আছে। ব্রাউজারের ডেটা মুছলে বা ফোন হারালে হিসাবও হারাবে। প্রতি সপ্তাহে ব্যাকআপ নিয়ে অন্য জায়গায় রাখুন।<br><b>শেষ ব্যাকআপ: ${localStorage.lastBackup ? day(localStorage.lastBackup) : 'কখনো নেওয়া হয়নি'}</b></p>
-    <div class="two">${btn('export', 'ব্যাকআপ নিন')}${btn('import', 'ব্যাকআপ ফেরান', 'plain')}</div>${btn('wipe', 'সব ডেটা মুছুন', 'danger wide')}`;
+    <div class="two">${btn('export', 'ব্যাকআপ নিন')}${btn('import', 'ব্যাকআপ ফেরান', 'plain')}</div>${btn('cloud', 'অনলাইন ব্যাকআপ (Firebase)', 'wide plain')}${btn('wipe', 'সব ডেটা মুছুন', 'danger wide')}`;
   },
   sales: () => `<h2>বিক্রির হিসাব</h2>${btn('add-sales', '+ বিক্রি যোগ', 'wide')}${list(D.sales.map(x => ['sales', x]))}`,
   expenses: () => `<h2>খরচের হিসাব</h2>${btn('add-expenses', '+ খরচ যোগ', 'wide red-bg')}${list(D.expenses.map(x => ['expenses', x]))}`,
